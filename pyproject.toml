@@ -1,7 +1,7 @@
 [project]
 name = "document-parser-app"
 version = "0.1.0"
-description = "Add your description here"
+description = "Демо приложение для разбивки различных документов (microsoft word, pdf, изображения) на страницы, блоки, строки и слова"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
