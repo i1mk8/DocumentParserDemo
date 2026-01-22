@@ -1,0 +1,20 @@
+[project]
+name = "document-parser-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "asgiref>=3.11.0",
+    "beanie>=2.0.1",
+    "dishka>=1.7.2",
+    "doc-layout-parser>=2.5.6",
+    "flask[async]>=3.1.2",
+    "gunicorn>=23.0.0",
+    "motor==3.7.1",
+    "uvicorn>=0.40.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

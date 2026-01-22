@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    expose:
+      - ${APP_PORT}
+    environment:
+      - MONGO_URI=mongodb://${MONGO_HOST}:${MONGO_PORT}/${MONGO_DB}
+      - APP_PORT=${APP_PORT}
+    depends_on:
+      - mongo
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    ports:
+      - "80:80"
+    environment:
+      - APP_URL=http://${APP_HOST}:${APP_PORT}
+    depends_on:
+      - app
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "127.0.0.1:${MONGO_PORT}:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

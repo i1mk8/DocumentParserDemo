@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Parser Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Загрузка документов -->
+        <section class="upload-section">
+            <h1 class="logo">Document Parser</h1>
+            <div class="upload-area" id="drop-zone">
+                <input type="file" id="file-input" hidden>
+                <button class="btn btn-primary btn-large"
+                    onclick="document.getElementById('file-input').click()">Выберите файл</button>
+                <p class="upload-hint">или перетащите сюда</p>
+                <div id="upload-status" class="status-message"></div>
+            </div>
+        </section>
+
+        <!-- Список последних документов -->
+        <section class="recent-section">
+            <h2>Последние документы</h2>
+            <div class="documents-grid" id="documents-list">
+                <!-- Элементы будут добавлены через JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Полноэкранное модальное окно -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-filename">filename.pdf</h3>
+                <div class="modal-actions">
+                    <a id="modal-download" href="#" class="btn btn-secondary" download>Скачать JSON</a>
+                    <button class="btn-icon" id="modal-close">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <pre id="json-preview"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
